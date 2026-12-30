@@ -1707,23 +1707,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const cvScrollProgress = document.getElementById('cv-scroll-progress');
   const cvToast = document.getElementById('cv-toast');
   const cvAvatarStage = cvModal ? cvModal.querySelector('.cv-avatar-stage') : null;
+  const cvKpiBand = cvModal ? cvModal.querySelector('.cv-infographic-band') : null;
+  const cvMetersSection = cvModal ? cvModal.querySelector('.cv-meters-section') : null;
   const cvRevealTargets = cvModal ? cvModal.querySelectorAll('.cv-section, .cv-bottom-band, .cv-timeline-item') : [];
   let cvRevealObserver = null;
+  let cvKpiObserver = null;
   let cvToastTimer = null;
+  let cvKpiPlayed = false;
+  let cvMetersPlayed = false;
 
-  // Animate KPI numbers from 0 to target whenever CV opens
-  const animateCvCounters = () => {
-    if (!cvModal) return;
+  // Assign gentle cascade offset to each row in Key Skills & Strengths
+  if (cvModal) {
+    cvModal.querySelectorAll('.cv-sbar-row').forEach((row, idx) => {
+      row.style.setProperty('--row-delay', `${(idx * 0.14).toFixed(2)}s`);
+    });
+  }
+
+  // Generic smooth number counter synced with SVG rings / progress bars
+  const animateCvNumber = (el, target, decimals, suffix, duration, delay = 0) => {
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    cvModal.querySelectorAll('.cv-ring-val[data-count]').forEach((el) => {
-      const target = parseFloat(el.getAttribute('data-count'));
-      const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-      const suffix = el.getAttribute('data-suffix') || '';
-      if (prefersReduced || isNaN(target)) {
-        el.textContent = target.toFixed(decimals) + suffix;
-        return;
-      }
-      const duration = 900;
+    if (prefersReduced || isNaN(target)) {
+      el.textContent = (decimals > 0 ? target.toFixed(decimals) : Math.round(target)) + suffix;
+      return;
+    }
+    el.textContent = (decimals > 0 ? (0).toFixed(decimals) : '0') + suffix;
+    setTimeout(() => {
       const startTime = performance.now();
       const step = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
@@ -1737,29 +1745,93 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       };
       requestAnimationFrame(step);
+    }, delay);
+  };
+
+  // Play top 4 KPI ring strokes + numbers from 0 together
+  const playCvKpis = () => {
+    if (!cvKpiBand || cvKpiPlayed) return;
+    cvKpiPlayed = true;
+    requestAnimationFrame(() => {
+      cvKpiBand.classList.add('kpi-play');
+      cvKpiBand.querySelectorAll('.cv-ring-val[data-count]').forEach((el, idx) => {
+        const target = parseFloat(el.getAttribute('data-count'));
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        animateCvNumber(el, target, decimals, suffix, 1600, 120 + idx * 70);
+      });
     });
+  };
+
+  // Play Expertise Density bar fills + % numbers from 0 when scrolled into view
+  const playCvMeters = () => {
+    if (!cvMetersSection || cvMetersPlayed) return;
+    cvMetersPlayed = true;
+    cvMetersSection.querySelectorAll('[data-meter-count]').forEach((el, idx) => {
+      const target = parseFloat(el.getAttribute('data-meter-count'));
+      animateCvNumber(el, target, 0, '%', 1450, 100 + idx * 120);
+    });
+  };
+
+  // Reset counters & rings cleanly before each open
+  const resetCvAnimations = () => {
+    cvKpiPlayed = false;
+    cvMetersPlayed = false;
+    if (cvKpiBand) {
+      cvKpiBand.classList.remove('kpi-play');
+      cvKpiBand.querySelectorAll('.cv-ring-val[data-count]').forEach((el) => {
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        el.textContent = (decimals > 0 ? (0).toFixed(decimals) : '0') + suffix;
+      });
+    }
+    if (cvMetersSection) {
+      cvMetersSection.querySelectorAll('[data-meter-count]').forEach((el) => {
+        el.textContent = '0%';
+      });
+    }
   };
 
   // Setup scroll-reveal inside .cv-body
   const initCvReveals = () => {
     if (!cvBody || !cvRevealTargets.length) return;
+    resetCvAnimations();
     cvRevealTargets.forEach((el) => {
       el.classList.add('cv-reveal');
       el.classList.remove('is-in');
     });
     if (cvRevealObserver) cvRevealObserver.disconnect();
+    if (cvKpiObserver) cvKpiObserver.disconnect();
+
     if ('IntersectionObserver' in window) {
       cvRevealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-in');
+            if (entry.target === cvMetersSection) {
+              playCvMeters();
+            }
             cvRevealObserver.unobserve(entry.target);
           }
         });
-      }, { root: cvBody, threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      }, { root: cvBody, threshold: 0.14, rootMargin: '0px 0px -16px 0px' });
       cvRevealTargets.forEach((el) => cvRevealObserver.observe(el));
+
+      if (cvKpiBand) {
+        cvKpiObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setTimeout(playCvKpis, 360);
+              cvKpiObserver.unobserve(entry.target);
+            }
+          });
+        }, { root: cvBody, threshold: 0.25 });
+        cvKpiObserver.observe(cvKpiBand);
+      }
     } else {
       cvRevealTargets.forEach((el) => el.classList.add('is-in'));
+      playCvKpis();
+      playCvMeters();
     }
   };
 
@@ -1842,7 +1914,6 @@ document.addEventListener('DOMContentLoaded', () => {
     cvModal.classList.add('active');
     cvModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('scroll-locked');
-    setTimeout(animateCvCounters, 180);
   };
 
   const closeCvModal = () => {

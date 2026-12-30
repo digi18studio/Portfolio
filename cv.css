@@ -1720,24 +1720,94 @@
   transform: translateY(0);
 }
 
-/* Cascading Segmented Power Bars on Reveal */
+/* Cascading Segmented Power Bars — Slow 1-by-1 Fill Up On Scroll */
 #cv-modal .cv-segs i {
-  opacity: 0.18;
-  transform: skewX(-18deg) scaleY(0.5);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  opacity: 0.45;
+  background: var(--cv-line);
+  transform: skewX(-18deg) scaleY(0.75);
+  box-shadow: none;
 }
 
-#cv-modal .cv-reveal.is-in .cv-segs i,
-#cv-modal.active .cv-segs.is-ready i {
-  opacity: 1;
-  transform: skewX(-18deg) scaleY(1);
+#cv-modal .cv-segs i.is-on {
+  background: var(--cv-line);
+  box-shadow: none;
 }
 
-#cv-modal .cv-reveal.is-in .cv-segs i:nth-child(1) { transition-delay: 0.06s; }
-#cv-modal .cv-reveal.is-in .cv-segs i:nth-child(2) { transition-delay: 0.12s; }
-#cv-modal .cv-reveal.is-in .cv-segs i:nth-child(3) { transition-delay: 0.18s; }
-#cv-modal .cv-reveal.is-in .cv-segs i:nth-child(4) { transition-delay: 0.24s; }
-#cv-modal .cv-reveal.is-in .cv-segs i:nth-child(5) { transition-delay: 0.30s; }
+#cv-modal .cv-reveal.is-in .cv-segs i.is-on {
+  animation: cvSegLightBlue 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#cv-modal .cv-reveal.is-in .cv-segs.is-neon i.is-on {
+  animation: cvSegLightNeon 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#cv-modal .cv-reveal.is-in .cv-segs i.is-on:nth-child(1) { animation-delay: calc(var(--row-delay, 0s) + 0.12s); }
+#cv-modal .cv-reveal.is-in .cv-segs i.is-on:nth-child(2) { animation-delay: calc(var(--row-delay, 0s) + 0.36s); }
+#cv-modal .cv-reveal.is-in .cv-segs i.is-on:nth-child(3) { animation-delay: calc(var(--row-delay, 0s) + 0.60s); }
+#cv-modal .cv-reveal.is-in .cv-segs i.is-on:nth-child(4) { animation-delay: calc(var(--row-delay, 0s) + 0.84s); }
+#cv-modal .cv-reveal.is-in .cv-segs i.is-on:nth-child(5) { animation-delay: calc(var(--row-delay, 0s) + 1.08s); }
+
+@keyframes cvSegLightBlue {
+  0% {
+    opacity: 0.45;
+    background: var(--cv-line);
+    transform: skewX(-18deg) scaleY(0.75);
+    box-shadow: none;
+  }
+  55% {
+    opacity: 1;
+    background: linear-gradient(135deg, var(--cv-blue-bright) 0%, #60a5fa 100%);
+    transform: skewX(-18deg) scaleY(1.24);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.34);
+  }
+  100% {
+    opacity: 1;
+    background: linear-gradient(135deg, var(--cv-blue-bright) 0%, #60a5fa 100%);
+    transform: skewX(-18deg) scaleY(1);
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+  }
+}
+
+@keyframes cvSegLightNeon {
+  0% {
+    opacity: 0.45;
+    background: var(--cv-line);
+    transform: skewX(-18deg) scaleY(0.75);
+    box-shadow: none;
+  }
+  55% {
+    opacity: 1;
+    background: linear-gradient(135deg, var(--cv-blue-bright) 0%, var(--cv-neon) 100%);
+    transform: skewX(-18deg) scaleY(1.24);
+    box-shadow: 0 3px 12px rgba(34, 230, 85, 0.4);
+  }
+  100% {
+    opacity: 1;
+    background: linear-gradient(135deg, var(--cv-blue-bright) 0%, var(--cv-neon) 100%);
+    transform: skewX(-18deg) scaleY(1);
+    box-shadow: 0 2px 8px var(--cv-neon-soft);
+  }
+}
+
+/* KPI Rings — Triggered smoothly when KPI band enters view */
+#cv-modal.active .cv-ring-fill {
+  stroke-dashoffset: 163.36;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+#cv-modal .cv-infographic-band.kpi-play .cv-ring-fill {
+  stroke-dashoffset: var(--ring-offset);
+}
+
+/* Expertise Density Bars — Fill only when section scrolls into view */
+#cv-modal.active .cv-meter-fill {
+  transform: scaleX(0);
+  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 0.1s);
+}
+
+#cv-modal .cv-meters-section.is-in .cv-meter-fill {
+  transform: scaleX(1);
+}
 
 /* Animated Shimmer Sweep on Expertise Density Bars */
 #cv-modal .cv-meter-fill {
@@ -1751,7 +1821,7 @@
   inset: 0;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
   transform: translateX(-100%);
-  animation: cvBarShimmer 3.2s ease-in-out infinite 1.2s;
+  animation: cvBarShimmer 3.2s ease-in-out infinite 1.8s;
 }
 
 @keyframes cvBarShimmer {
@@ -1859,6 +1929,14 @@
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  body.cv-printing #cv-modal .cv-segs i.is-on {
+    background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%) !important;
+  }
+
+  body.cv-printing #cv-modal .cv-segs.is-neon i.is-on {
+    background: linear-gradient(135deg, #2563eb 0%, #22e655 100%) !important;
   }
 
   body.cv-printing #cv-modal .cv-meter-fill::after {
