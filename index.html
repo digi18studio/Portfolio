@@ -20,7 +20,8 @@
   </script>
 
   <!-- External Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="cv.css?v=4">
 </head>
 
 <body>
@@ -40,6 +41,7 @@
       <li><a href="#work" class="nav-link hovering-link-target">Work</a></li>
       <li><a href="#impact" class="nav-link hovering-link-target">Impact</a></li>
       <li><a href="#tools" class="nav-link hovering-link-target">Tools</a></li>
+      <li><a href="#clients" class="nav-link hovering-link-target">Clients</a></li>
       <li><a href="#collaborate" class="nav-link hovering-link-target">Collaborate</a></li>
     </ul>
 
@@ -108,13 +110,17 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#work" class="btn-cta hovering-link-target">
-              Explore Portfolio
-              <svg viewBox="0 0 24 24">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
+            <button type="button" id="open-cv-btn" class="btn-cta hovering-link-target" aria-haspopup="dialog"
+              aria-controls="cv-modal">
+              View CV
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
               </svg>
-            </a>
+            </button>
             <a href="https://wa.me/919001055339?text=Hi%20H.%20Seth,%20I'd%20love%20to%20request%20your%20latest%20CV%20and%20professional%20portfolio.%20Please%20share%20it%20with%20me!"
               target="_blank" class="btn-secondary hovering-link-target">
               Request CV
@@ -1248,6 +1254,161 @@
     </div>
   </section>
 
+  <!-- CLIENTS SECTION -->
+  <section class="clients-page-section" id="clients">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-subtitle">Clientele</span>
+          <h2 class="section-title">Clients &amp; Brand Partners</h2>
+        </div>
+
+        <!-- View Filter Tabs -->
+        <ul class="clients-filter-tabs">
+          <li><button class="clients-filter-tab active hovering-link-target" data-clients-filter="all">All</button></li>
+          <li><button class="clients-filter-tab hovering-link-target" data-clients-filter="logos">Brand Logos</button></li>
+          <li><button class="clients-filter-tab hovering-link-target" data-clients-filter="directory">Client Directory</button></li>
+        </ul>
+      </div>
+
+      <!-- Client Highlights Strip -->
+      <div class="clients-highlights-grid reveal-item">
+        <div class="clients-highlight-card">
+          <div class="clients-highlight-num gradient-text">120+</div>
+          <div class="clients-highlight-meta">
+            <h4>Satisfied Clients</h4>
+            <p>Brands, institutions, studios, and creators served.</p>
+          </div>
+        </div>
+        <div class="clients-highlight-card">
+          <div class="clients-highlight-num">40+</div>
+          <div class="clients-highlight-meta">
+            <h4>Featured Brand Logos</h4>
+            <p>Visual identities &amp; creative collaborations showcased below.</p>
+          </div>
+        </div>
+        <div class="clients-highlight-card">
+          <div class="clients-highlight-num gradient-text">4.5&#9733;</div>
+          <div class="clients-highlight-meta">
+            <h4>Average Client Review</h4>
+            <p>Based on 120+ client feedback surveys.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Logos Showcase Grid -->
+      <div class="clients-block" id="clients-logos-block">
+        <div class="clients-block-head">
+          <h3>Featured Brand Logos</h3>
+          <span>Hover to highlight</span>
+        </div>
+        <div class="clients-logo-grid">
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0000_DPP Logo.jpg" alt="DPP Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0000_Hue_Saturation 1.jpg" alt="Hue Saturation 1" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0001_Hue_Saturation 1 copy.jpg" alt="Hue Saturation 1 Copy" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0001_Multinet LOGO.jpg" alt="Multinet Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0002_Hue_Saturation 1 copy 2.jpg" alt="Hue Saturation 1 Copy 2" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0002_Priya Digi Studio_Logo.jpg" alt="Priya Digi Studio Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0003_Hue_Saturation 1 copy 3.jpg" alt="Hue Saturation 1 Copy 3" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0003_Perfect_click new logo.jpg" alt="Perfect Click Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0004_Hue_Saturation 1 copy 4.jpg" alt="Hue Saturation 1 Copy 4" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0004_Levels 3.jpg" alt="Levels 3" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0005_Invert 1.jpg" alt="Invert 1" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0006_Hue_Saturation 1 copy 6.jpg" alt="Hue Saturation 1 Copy 6" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0006_Rudrani Logo New.jpg" alt="Rudrani Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0007_Hue_Saturation 1 copy 7.jpg" alt="Hue Saturation 1 Copy 7" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0007_Layer 3 copy.jpg" alt="Layer 3 Copy" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0008_Hue_Saturation 1 copy 8.jpg" alt="Hue Saturation 1 Copy 8" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0008_Maalu Studio.jpg" alt="Maalu Studio Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0009_Color Fill 1.jpg" alt="Color Fill 1" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0009_Logicnxt logo.jpg" alt="Logicnxt Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0010_Aikyam logo square 2.jpg" alt="Aikyam Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0010_Hue_Saturation 1 copy 10.jpg" alt="Hue Saturation 1 Copy 10" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0011_Hue_Saturation 1 copy 11.jpg" alt="Hue Saturation 1 Copy 11" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0011_Rahul Medical Logo_2.jpg" alt="Rahul Medical Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0012_Hue_Saturation 1 copy 13.jpg" alt="Hue Saturation 1 Copy 13" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0012_RD Logo.jpg" alt="RD Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0013_AUM Yoga Logo_Low.jpg" alt="AUM Yoga Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0013_Hue_Saturation 1 copy 15.jpg" alt="Hue Saturation 1 Copy 15" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0014_Hue_Saturation 1 copy 12.jpg" alt="Hue Saturation 1 Copy 12" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0014_shreenath dental care.jpg" alt="Shreenath Dental Care Logo" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0015_Levels 2.jpg" alt="Levels 2" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0016_Hue_Saturation 1 copy 14.jpg" alt="Hue Saturation 1 Copy 14" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0017_Hue_Saturation 1 copy 16.jpg" alt="Hue Saturation 1 Copy 16" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0018_Hue_Saturation 1 copy 17.jpg" alt="Hue Saturation 1 Copy 17" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0019_Hue_Saturation 1 copy 18.jpg" alt="Hue Saturation 1 Copy 18" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0020_Hue_Saturation 1 copy 24.jpg" alt="Hue Saturation 1 Copy 24" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0021_Levels 1.jpg" alt="Levels 1" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0022_Hue_Saturation 1 copy 20.jpg" alt="Hue Saturation 1 Copy 20" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0023_Hue_Saturation 1 copy 23.jpg" alt="Hue Saturation 1 Copy 23" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0024_Hue_Saturation 1 copy 22.jpg" alt="Hue Saturation 1 Copy 22" loading="lazy"></div>
+          <div class="clients-logo-card hovering-link-target"><img src="assets/Client logo/Client logos_0025_Hue_Saturation 1 copy 21.jpg" alt="Hue Saturation 1 Copy 21" loading="lazy"></div>
+        </div>
+      </div>
+
+      <!-- Client Names Directory -->
+      <div class="clients-block" id="clients-directory-block">
+        <div class="clients-block-head">
+          <h3>Client Directory</h3>
+          <span>36 organizations &amp; businesses</span>
+        </div>
+        <div class="clients-directory-grid">
+          <span class="client-name-pill">Doordarshan</span>
+          <span class="client-name-pill">MLSU</span>
+          <span class="client-name-pill">MPUAT</span>
+          <span class="client-name-pill">RSCERT</span>
+          <span class="client-name-pill">STANVARD SCHOOL</span>
+          <span class="client-name-pill">TARGET ARCHIVERS CLASSES</span>
+          <span class="client-name-pill">HH EVENTS</span>
+          <span class="client-name-pill">MRB</span>
+          <span class="client-name-pill">NERF</span>
+          <span class="client-name-pill">NEELIMA JWELS</span>
+          <span class="client-name-pill">SOJATIYA JWELS</span>
+          <span class="client-name-pill">JEEVAN DRAVYA</span>
+          <span class="client-name-pill">DCM COMPUTERS</span>
+          <span class="client-name-pill">VASUDHA</span>
+          <span class="client-name-pill">AD</span>
+          <span class="client-name-pill">EPC CLINIC SONA LABS</span>
+          <span class="client-name-pill">MPS MEDICAL</span>
+          <span class="client-name-pill">XPORT MINE</span>
+          <span class="client-name-pill">MJ</span>
+          <span class="client-name-pill">DITYA ASSOCIATES</span>
+          <span class="client-name-pill">ROYAL CLUB</span>
+          <span class="client-name-pill">DIVAS TATTOO</span>
+          <span class="client-name-pill">BLACK EARTH TATTOO</span>
+          <span class="client-name-pill">GROW UP FITNESS</span>
+          <span class="client-name-pill">HMP</span>
+          <span class="client-name-pill">RAHUL CATERERS</span>
+          <span class="client-name-pill">NAKODA CATERERS</span>
+          <span class="client-name-pill">HAPPY CATERERS</span>
+          <span class="client-name-pill">LOGICNXT</span>
+          <span class="client-name-pill">BABLOO CINEMA</span>
+          <span class="client-name-pill">PRIYA DIGI</span>
+          <span class="client-name-pill">SWASTIK STUDIO</span>
+          <span class="client-name-pill">PERFECT CLICK STUDIO</span>
+          <span class="client-name-pill">LEARN N GROW SCHOOL</span>
+          <span class="client-name-pill">MANAS ACADEMY</span>
+          <span class="client-name-pill">Swastik Enterprices</span>
+        </div>
+      </div>
+
+      <!-- Bottom Collaboration Strip -->
+      <div class="clients-cta-banner reveal-item">
+        <div class="clients-cta-copy">
+          <h3>Want to build your next project with us?</h3>
+          <p>Let's craft something memorable for your brand.</p>
+        </div>
+        <a href="#collaborate" class="btn-cta hovering-link-target">
+          Start a Project
+          <svg viewBox="0 0 24 24">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT & COLLABORATION SECTION -->
   <section id="collaborate">
     <div class="container">
@@ -1522,9 +1683,10 @@
         <li>
           <a href="https://threads.net" target="_blank" class="social-link hovering-link-target"
             aria-label="Threads Profile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
               <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.82 12.83a3.5 3.5 0 0 1-4.64.44l-.24-.2a4.4 4.4 0 0 0-1.8-1 4.54 4.54 0 0 1 2.37-7.79 4.38 4.38 0 0 1 3.5 1.54 1 1 0 0 0 1.54-1.28A6.38 6.38 0 0 0 11.5 4.54 6.54 6.54 0 0 0 8.08 15.7a6.38 6.38 0 0 0 3 .8c1.32 0 2.58-.46 3.58-1.32a1 1 0 1 0-1.34-1.5z">
+                d="M19 7.5Q17 3 12 3c-5 0-8 2.5-8 9s3.5 9 8 9s7-3 7-5s-1-5-7-5c-2.5 0-3 1.25-3 2.5C9 15 10 16 11.5 16c2.5 0 3.5-1.5 3.5-5s-2-4-3-4s-1.833.333-2.5 1">
               </path>
             </svg>
           </a>
@@ -1602,6 +1764,968 @@
     </div>
   </div>
 
+  <!-- MODERN INTERACTIVE INFOGRAPHIC CV MODAL (Independent Light/Dark Fresh Theme) -->
+  <div class="cv-modal-overlay" id="cv-modal" data-cv-theme="light" role="dialog" aria-modal="true"
+    aria-labelledby="cv-modal-title" aria-hidden="true">
+    <div class="cv-modal-dialog">
+      <!-- Sticky Top Action Bar -->
+      <div class="cv-topbar">
+        <div class="cv-topbar-badge">
+          <span class="cv-status-dot"></span>
+          Curriculum Vitae &middot; 2026
+        </div>
+        <div class="cv-topbar-actions">
+          <button type="button" class="cv-action-btn cv-theme-btn hovering-link-target" id="cv-theme-toggle"
+            aria-label="Toggle CV dark or light theme" title="Toggle Dark Mode">
+            <svg class="cv-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="cv-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="cv-theme-label">Dark</span>
+          </button>
+          <button type="button" class="cv-action-btn hovering-link-target" id="cv-print-btn"
+            aria-label="Print or Save CV as PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Print / PDF</span>
+          </button>
+          <a href="https://wa.me/919001055339?text=Hi%20Harshit%20Seth,%20I%20viewed%20your%20CV%20and%20would%20love%20to%20connect!"
+            target="_blank" class="cv-action-btn cv-action-primary hovering-link-target"
+            aria-label="Connect on WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+              </path>
+            </svg>
+            <span>Contact</span>
+          </a>
+          <button type="button" class="cv-close-btn hovering-link-target" id="cv-modal-close" aria-label="Close CV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scroll-Linked Reading Progress Bar -->
+      <div class="cv-scroll-progress" id="cv-scroll-progress" aria-hidden="true"></div>
+      <!-- Floating Copy Confirmation Toast -->
+      <div class="cv-toast" id="cv-toast" role="status" aria-live="polite"></div>
+
+      <!-- Scrollable Open Editorial Resume Sheet -->
+      <div class="cv-body">
+        <!-- 1. TOP SPLIT: LEFT CIRCULAR PHOTO + RIGHT PERSONAL DETAILS (1-PER-LINE, NO BOXES) -->
+        <header class="cv-top-split">
+          <div class="cv-photo-col">
+            <div class="cv-avatar-stage">
+              <div class="cv-avatar-orbit" aria-hidden="true"></div>
+              <div class="cv-avatar-wrap">
+                <img src="assets/HERO/Main Center Circle.svg" alt="Harshit Seth Avatar" class="cv-avatar-img">
+              </div>
+              <span class="cv-avatar-badge">13+ YRS</span>
+            </div>
+            <div class="cv-availability">
+              <span class="cv-neon-dot"></span>
+              Open for Projects
+            </div>
+          </div>
+
+          <div class="cv-identity-col">
+            <span class="cv-eyebrow">Personal Details &amp; Contact</span>
+            <h2 class="cv-name" id="cv-modal-title">Harshit Seth <span class="cv-alias">(H. Seth)</span></h2>
+            <p class="cv-role">Graphic &amp; Brand Designer, UI/UX &amp; Production Head</p>
+
+            <div class="cv-details-list">
+              <div class="cv-detail-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span class="cv-detail-label">Location</span>
+                <strong class="cv-detail-val">Udaipur, Rajasthan, India</strong>
+              </div>
+              <div class="cv-detail-row cv-detail-copyable">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg>
+                <span class="cv-detail-label">Phone / WhatsApp</span>
+                <a href="tel:+919001055339" class="cv-detail-val cv-val-link hovering-link-target">+91 9001055339</a>
+                <button type="button" class="cv-copy-btn hovering-link-target" data-copy="+91 9001055339"
+                  data-copy-label="Phone copied!" aria-label="Copy phone number" title="Copy Phone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="cv-detail-row cv-detail-copyable">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span class="cv-detail-label">Email</span>
+                <a href="mailto:digi18studio@gmail.com"
+                  class="cv-detail-val cv-val-link hovering-link-target">digi18studio@gmail.com</a>
+                <button type="button" class="cv-copy-btn hovering-link-target" data-copy="digi18studio@gmail.com"
+                  data-copy-label="Email copied!" aria-label="Copy email address" title="Copy Email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="cv-detail-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <span class="cv-detail-label">Experience</span>
+                <strong class="cv-detail-val">13 Years (Professionally Since 2014)</strong>
+              </div>
+              <div class="cv-detail-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="cv-detail-label">Languages</span>
+                <strong class="cv-detail-val">Hindi &middot; English &middot; Local Regional</strong>
+              </div>
+              <a href="https://digi18studio.github.io/digi18_website/index.html" target="_blank"
+                class="cv-detail-row cv-detail-link hovering-link-target">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                  </path>
+                </svg>
+                <span class="cv-detail-label">Website</span>
+                <strong class="cv-detail-val">digi18studio</strong>
+              </a>
+              <a href="https://instagram.com/hseth.official" target="_blank"
+                class="cv-detail-row cv-detail-link hovering-link-target">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span class="cv-detail-label">Instagram</span>
+                <strong class="cv-detail-val">@hseth.official</strong>
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <!-- SHORT PROFILE SUMMARY (OPEN, NO BOX) -->
+        <p class="cv-summary-band">
+          Multidisciplinary creative professional working commercially since 2014 (with self-driven roots before 2014).
+          Specialist in meaningful logo design, branding &amp; packaging, web/mobile UI/UX, and book design, alongside
+          chroma studio direction, animation, wedding &amp; product production, multi-cam interviews, and leading an
+          <strong>8&ndash;10 member team</strong> with final QC ownership.
+        </p>
+
+        <!-- 2. INFOGRAPHIC KPI RINGS + CAREER MILESTONE LINE (OPEN STRIP) -->
+        <section class="cv-infographic-band">
+          <div class="cv-kpi-row">
+            <div class="cv-kpi-item">
+              <div class="cv-ring-wrap">
+                <svg class="cv-ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="cv-ring-bg" cx="32" cy="32" r="26"></circle>
+                  <circle class="cv-ring-fill" cx="32" cy="32" r="26" style="--ring-offset: 19.6;"></circle>
+                </svg>
+                <span class="cv-ring-val" data-count="120" data-suffix="+">120+</span>
+              </div>
+              <div class="cv-kpi-meta">
+                <strong>Clients</strong>
+                <span>Served Globally</span>
+              </div>
+            </div>
+
+            <div class="cv-kpi-item">
+              <div class="cv-ring-wrap">
+                <svg class="cv-ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="cv-ring-bg" cx="32" cy="32" r="26"></circle>
+                  <circle class="cv-ring-fill" cx="32" cy="32" r="26" style="--ring-offset: 8.2;"></circle>
+                </svg>
+                <span class="cv-ring-val" data-count="999" data-suffix="+">999+</span>
+              </div>
+              <div class="cv-kpi-meta">
+                <strong>Projects</strong>
+                <span>Designs &amp; Videos</span>
+              </div>
+            </div>
+
+            <div class="cv-kpi-item">
+              <div class="cv-ring-wrap">
+                <svg class="cv-ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="cv-ring-bg" cx="32" cy="32" r="26"></circle>
+                  <circle class="cv-ring-fill cv-ring-neon" cx="32" cy="32" r="26" style="--ring-offset: 16.3;"></circle>
+                </svg>
+                <span class="cv-ring-val" data-count="4.5" data-decimals="1" data-suffix="&#9733;">4.5&#9733;</span>
+              </div>
+              <div class="cv-kpi-meta">
+                <strong>Avg. Rating</strong>
+                <span>Client Reviews</span>
+              </div>
+            </div>
+
+            <div class="cv-kpi-item">
+              <div class="cv-ring-wrap">
+                <svg class="cv-ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="cv-ring-bg" cx="32" cy="32" r="26"></circle>
+                  <circle class="cv-ring-fill cv-ring-neon" cx="32" cy="32" r="26" style="--ring-offset: 6.5;"></circle>
+                </svg>
+                <span class="cv-ring-val" data-count="96" data-suffix="%">96%</span>
+              </div>
+              <div class="cv-kpi-meta">
+                <strong>Excellence</strong>
+                <span>QC Benchmark</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-roadmap">
+            <div class="cv-roadmap-step">
+              <span class="cv-roadmap-year">Pre-2014</span>
+              <span class="cv-roadmap-dot"></span>
+              <strong>Creative Roots</strong>
+              <small>Self-driven passion</small>
+            </div>
+            <div class="cv-roadmap-step">
+              <span class="cv-roadmap-year">2014</span>
+              <span class="cv-roadmap-dot"></span>
+              <strong>Digi18 Studio</strong>
+              <small>Branding &amp; media</small>
+            </div>
+            <div class="cv-roadmap-step cv-roadmap-highlight">
+              <span class="cv-roadmap-year">4 Years</span>
+              <span class="cv-roadmap-dot"></span>
+              <strong>MRB Project Head</strong>
+              <small>Led 8&ndash;10 team</small>
+            </div>
+            <div class="cv-roadmap-step">
+              <span class="cv-roadmap-year">2026</span>
+              <span class="cv-roadmap-dot"></span>
+              <strong>Full-Stack Lead</strong>
+              <small>Design &middot; UI/UX &middot; Studio</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. MAIN 2-COLUMN OPEN EDITORIAL GRID (NO BOXED SECTIONS) -->
+        <div class="cv-main-grid">
+          <!-- LEFT COLUMN -->
+          <div class="cv-col-primary">
+            <section class="cv-section">
+              <div class="cv-section-head">
+                <span class="cv-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Work Experience &amp; Creative Journey</h3>
+                  <p class="cv-section-sub">Leadership, studio production &amp; client delivery</p>
+                </div>
+              </div>
+
+              <div class="cv-timeline">
+                <!-- Role 1 -->
+                <article class="cv-timeline-item">
+                  <div class="cv-timeline-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                      <path d="M2 2l7.586 7.586"></path>
+                    </svg>
+                  </div>
+                  <div class="cv-timeline-body">
+                    <div class="cv-timeline-header">
+                      <h4>Independent Creative Director &amp; Founder</h4>
+                      <span class="cv-timeline-date">2014 &ndash; Present</span>
+                    </div>
+                    <p class="cv-timeline-org">Digi18 Studio &middot; Freelance &amp; Outsourced Projects</p>
+                    <div class="cv-mini-tags">
+                      <span>Logos &amp; Golden Ratio</span>
+                      <span>UI/UX Web &amp; App</span>
+                      <span>Book Design</span>
+                      <span>Govt. Projects</span>
+                    </div>
+                    <ul class="cv-list">
+                      <li><strong>Logo Design, Branding &amp; Packaging:</strong> Meaningful logos with hidden brand
+                        symbolism crafted with color theory, typography, balance, proportional scaling &amp; the Golden
+                        Ratio &mdash; scaling cleanly from favicons to massive billboards.</li>
+                      <li><strong>UI/UX &amp; Book Design:</strong> Designed website UIs and <strong>Android/iOS app
+                          UIs</strong>, plus complete <strong>book layouts</strong> for personal clients, schools,
+                        colleges, and educational institutes.</li>
+                      <li>Delivered print media, social media management (posts, reels &amp; campaigns), digital
+                        invitations, and outsourced creative projects across industries.</li>
+                      <li>Executed <strong>government projects</strong> spanning graphic design, outdoor &amp; field
+                        photography, and videography (Doordarshan, MLSU, MPUAT, RSCERT).</li>
+                      <li>Directed <strong>multi-camera interviews</strong> and mentored aspiring designers on graphic
+                        design fundamentals and modern software workflows.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <!-- Role 2 -->
+                <article class="cv-timeline-item">
+                  <div class="cv-timeline-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                      <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                    </svg>
+                  </div>
+                  <div class="cv-timeline-body">
+                    <div class="cv-timeline-header">
+                      <h4>Project Head &mdash; Course Designing &amp; Studio Production</h4>
+                      <span class="cv-timeline-date">4 Years</span>
+                    </div>
+                    <p class="cv-timeline-org">MRB &middot; Full-Time Leadership Role</p>
+                    <div class="cv-mini-tags">
+                      <span class="cv-tag-neon">8&ndash;10 Member Team</span>
+                      <span>Chroma Studio</span>
+                      <span>Animation</span>
+                      <span>Final QC</span>
+                    </div>
+                    <ul class="cv-list">
+                      <li>Headed end-to-end educational <strong>course designing</strong> and managed an
+                        <strong>8&ndash;10 member team</strong> from shoot direction through final output approval.</li>
+                      <li>Directed <strong>green-screen / chroma studio shoots:</strong> lighting &amp; shadow control,
+                        acoustics, camera balance, wireless mic setup, audio-video sync &amp; makeup/touch-up guidance.</li>
+                      <li>Created engaging videos using natural chroma keying, <strong>motion graphics, 2D &amp;
+                          character animation, stop-motion</strong>, and creative storytelling techniques.</li>
+                      <li>Managed the <strong>post-production team</strong> and performed final <strong>Quality Control
+                          (QC)</strong> across every deliverable.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <!-- Role 3 -->
+                <article class="cv-timeline-item">
+                  <div class="cv-timeline-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                  </div>
+                  <div class="cv-timeline-body">
+                    <div class="cv-timeline-header">
+                      <h4>Wedding, Pre-Wedding &amp; Studio Product Specialist</h4>
+                      <span class="cv-timeline-date">Ongoing</span>
+                    </div>
+                    <p class="cv-timeline-org">Commercial &amp; Event Production</p>
+                    <div class="cv-mini-tags">
+                      <span>Beat-Synced Trailers</span>
+                      <span>Albums</span>
+                      <span>DSLR Product Shoot</span>
+                    </div>
+                    <ul class="cv-list">
+                      <li>Outdoor <strong>wedding &amp; pre-wedding shoots</strong> and editing: beat-synced trailer
+                        teasers, highlights, full wedding edits, photo retouching, &ldquo;Days to Go&rdquo; countdowns
+                        &amp; custom albums.</li>
+                      <li><strong>DSLR Studio Product Photography:</strong> Controlled studio lighting shoots with props
+                        and composite editing to elevate brand value.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <!-- Role 4 -->
+                <article class="cv-timeline-item">
+                  <div class="cv-timeline-node cv-node-muted" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"></path>
+                    </svg>
+                  </div>
+                  <div class="cv-timeline-body">
+                    <div class="cv-timeline-header">
+                      <h4>Self-Driven Creative Foundations</h4>
+                      <span class="cv-timeline-date">Pre-2014</span>
+                    </div>
+                    <p class="cv-timeline-org">Passion-Led Exploration</p>
+                    <p class="cv-timeline-note">
+                      Practiced graphic design, visual editing, and digital creation out of pure passion before launching
+                      professionally in 2014.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="cv-section">
+              <div class="cv-section-head">
+                <span class="cv-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Selected Clients &amp; Institutions</h3>
+                  <p class="cv-section-sub">Government, education, studio &amp; commercial brands</p>
+                </div>
+              </div>
+              <div class="cv-pill-grid">
+                <span class="cv-pill">Doordarshan</span>
+                <span class="cv-pill">MLSU</span>
+                <span class="cv-pill">MPUAT</span>
+                <span class="cv-pill">RSCERT</span>
+                <span class="cv-pill">MRB</span>
+                <span class="cv-pill">Stanvard School</span>
+                <span class="cv-pill">HH Events</span>
+                <span class="cv-pill">Neelima Jwels</span>
+                <span class="cv-pill">Sojatiya Jwels</span>
+                <span class="cv-pill">Logicnxt</span>
+                <span class="cv-pill">Target Archivers</span>
+                <span class="cv-pill">Babloo Cinema</span>
+                <span class="cv-pill cv-pill-neon">Many More</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN (SEPARATED BY CLEAN VERTICAL HAIRLINE) -->
+          <div class="cv-col-secondary">
+            <section class="cv-section cv-award-section">
+              <div class="cv-section-head">
+                <span class="cv-section-icon cv-icon-accent">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                    <path d="M4 22h16"></path>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Awards &amp; Recognition</h3>
+                  <p class="cv-section-sub">Proven leadership &amp; quality honors</p>
+                </div>
+              </div>
+              <div class="cv-award-list">
+                <div class="cv-award-item">
+                  <span class="cv-award-medal">01</span>
+                  <div>
+                    <strong>Best Employee Award &amp; Certificate</strong>
+                    <span>MRB &middot; 4-year tenure leading an 8&ndash;10 member course designing team</span>
+                  </div>
+                </div>
+                <div class="cv-award-item">
+                  <span class="cv-award-medal">02</span>
+                  <div>
+                    <strong>Employee of the Month</strong>
+                    <span>MRB &middot; Recognized for production leadership &amp; consistent quality</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="cv-section">
+              <div class="cv-section-head">
+                <span class="cv-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Expertise Density</h3>
+                  <p class="cv-section-sub">Skill mastery snapshot</p>
+                </div>
+              </div>
+              <div class="cv-meters">
+                <div class="cv-meter-item">
+                  <div class="cv-meter-label">
+                    <span>Graphic &amp; Logo Design</span>
+                    <strong>95%</strong>
+                  </div>
+                  <div class="cv-meter-track">
+                    <div class="cv-meter-fill" style="width: 95%;"></div>
+                  </div>
+                </div>
+                <div class="cv-meter-item">
+                  <div class="cv-meter-label">
+                    <span>Video Shoot &amp; Editing</span>
+                    <strong>90%</strong>
+                  </div>
+                  <div class="cv-meter-track">
+                    <div class="cv-meter-fill" style="width: 90%;"></div>
+                  </div>
+                </div>
+                <div class="cv-meter-item">
+                  <div class="cv-meter-label">
+                    <span>Branding &amp; Print Media</span>
+                    <strong>87%</strong>
+                  </div>
+                  <div class="cv-meter-track">
+                    <div class="cv-meter-fill" style="width: 87%;"></div>
+                  </div>
+                </div>
+                <div class="cv-meter-item">
+                  <div class="cv-meter-label">
+                    <span>Digital Invitations</span>
+                    <strong>75%</strong>
+                  </div>
+                  <div class="cv-meter-track">
+                    <div class="cv-meter-fill cv-meter-neon" style="width: 75%;"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="cv-section">
+              <div class="cv-section-head">
+                <span class="cv-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Education &amp; Training</h3>
+                  <p class="cv-section-sub">Academic &amp; digital courses</p>
+                </div>
+              </div>
+              <div class="cv-edu-list">
+                <div class="cv-edu-item">
+                  <span class="cv-edu-dot"></span>
+                  <div>
+                    <strong>Bachelor of Arts (B.A.)</strong>
+                    <span>Undergraduate Degree</span>
+                  </div>
+                </div>
+                <div class="cv-edu-item">
+                  <span class="cv-edu-dot"></span>
+                  <div>
+                    <strong>Arena Animation</strong>
+                    <span>Graphic Design, Animation, Web &amp; Multimedia Course</span>
+                  </div>
+                </div>
+                <div class="cv-edu-item">
+                  <span class="cv-edu-dot"></span>
+                  <div>
+                    <strong>ACS Institute</strong>
+                    <span>Complete Digital Skills &mdash; Design, Motion, Web &amp; Production</span>
+                  </div>
+                </div>
+                <div class="cv-edu-item">
+                  <span class="cv-edu-dot cv-edu-dot-soft"></span>
+                  <div>
+                    <strong>Continuous Self-Mastery</strong>
+                    <span>Mastering latest software updates &amp; modern workflows</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="cv-section">
+              <div class="cv-section-head">
+                <span class="cv-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Core Specialties</h3>
+                  <p class="cv-section-sub">Multi-disciplinary creative stack</p>
+                </div>
+              </div>
+              <div class="cv-specialty-grid">
+                <div class="cv-spec-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                  </svg>
+                  <span>Logo &amp; Golden Ratio</span>
+                </div>
+                <div class="cv-spec-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  </svg>
+                  <span>Brand &amp; Packaging</span>
+                </div>
+                <div class="cv-spec-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                  <span>UI/UX Web &amp; App</span>
+                </div>
+                <div class="cv-spec-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                  <span>Book Design</span>
+                </div>
+                <div class="cv-spec-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                  </svg>
+                  <span>Chroma &amp; Motion</span>
+                </div>
+                <div class="cv-spec-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>Wedding &amp; Product</span>
+                </div>
+                <div class="cv-spec-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  </svg>
+                  <span>Team Lead (8&ndash;10)</span>
+                </div>
+                <div class="cv-spec-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  <span>Design Mentoring</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="cv-section">
+              <div class="cv-section-head">
+                <span class="cv-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Software Toolkit</h3>
+                  <p class="cv-section-sub">Design, video, VFX, 3D &amp; UI/UX suite</p>
+                </div>
+              </div>
+              <div class="cv-monogram-grid">
+                <span class="cv-app-chip"><em style="--app-c:#0284c7;">Ps</em>Photoshop</span>
+                <span class="cv-app-chip"><em style="--app-c:#ea580c;">Ai</em>Illustrator</span>
+                <span class="cv-app-chip"><em style="--app-c:#e11d48;">Id</em>InDesign</span>
+                <!-- CorelDRAW (Green Hot-Air Balloon) -->
+                <span class="cv-app-chip"><em class="cv-app-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.2c-4.2 0-7.2 2.8-7.2 6.8 0 3.7 2.8 7 5.6 9.3h3.2c2.8-2.3 5.6-5.6 5.6-9.3 0-4-3-6.8-7.2-6.8z" fill="#16a34a"/>
+                  <path d="M12 2.2c-2.2 0-3.6 2.8-3.6 6.8 0 3.7 1.3 7 2.6 9.3h2c1.3-2.3 2.6-5.6 2.6-9.3 0-4-1.4-6.8-3.6-6.8z" fill="#4ade80"/>
+                  <path d="M12 2.2c-.9 0-1.6 2.8-1.6 6.8 0 3.7.6 7 1.1 9.3h1c.5-2.3 1.1-5.6 1.1-9.3 0-4-.7-6.8-1.6-6.8z" fill="#f0fdf4"/>
+                  <rect x="10.2" y="19.6" width="3.6" height="2.4" rx="0.6" fill="#14532d"/>
+                  <line x1="10.7" y1="18.2" x2="10.7" y2="19.6" stroke="#15803d" stroke-width="0.9"/>
+                  <line x1="13.3" y1="18.2" x2="13.3" y2="19.6" stroke="#15803d" stroke-width="0.9"/>
+                </svg></em>CorelDRAW</span>
+                <span class="cv-app-chip"><em style="--app-c:#0891b2;">Lr</em>Lightroom</span>
+                <!-- Affinity Designer (Blue Geometric Prism A) -->
+                <span class="cv-app-chip"><em class="cv-app-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+                  <rect x="1" y="1" width="22" height="22" rx="5" fill="#1b3a5c"/>
+                  <path d="M12.2 4L4.8 17.4l3.1 2.2L15.4 6.2 12.2 4z" fill="#38bdf8"/>
+                  <path d="M12.2 4l7.4 13.4-2.8 2.2-7-12.5L12.2 4z" fill="#1d4ed8"/>
+                  <path d="M8.6 14.3h7.3l1.4 2.5H7.2l1.4-2.5z" fill="#e0f2fe"/>
+                  <path d="M10.8 17.8l1.6-2.9 1.6 2.9h-3.2z" fill="#0c4a6e"/>
+                </svg></em>Affinity</span>
+                <span class="cv-app-chip"><em style="--app-c:#9333ea;">Pr</em>Premiere Pro</span>
+                <span class="cv-app-chip"><em style="--app-c:#7c3aed;">Ae</em>After Effects</span>
+                <!-- DaVinci Resolve (Iconic 3-Petal RGB Color Wheel) -->
+                <span class="cv-app-chip"><em class="cv-app-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10.8" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+                  <path d="M12 11.4a3.9 3.9 0 1 1 0-7.8 3.9 3.9 0 0 1 0 7.8z" fill="#ef4444"/>
+                  <path d="M8.2 12.1a3.9 3.9 0 1 1-3.3 5.9 3.9 3.9 0 0 1 3.3-5.9z" fill="#3b82f6"/>
+                  <path d="M15.8 12.1a3.9 3.9 0 1 1-3.3 5.9 3.9 3.9 0 0 1 3.3-5.9z" fill="#22c55e"/>
+                  <circle cx="12" cy="12.2" r="1.4" fill="#18181b"/>
+                </svg></em>DaVinci</span>
+                <span class="cv-app-chip"><em style="--app-c:#65a30d;">Me</em>Media Enc.</span>
+                <span class="cv-app-chip"><em style="--app-c:#ca8a04;">Mo</em>Mocha</span>
+                <span class="cv-app-chip"><em style="--app-c:#6d28d9;">Pf</em>PFTrack</span>
+                <!-- Figma (Official 5-Piece Colorful Mark) -->
+                <span class="cv-app-chip"><em class="cv-app-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+                  <rect x="1" y="1" width="22" height="22" rx="5" fill="#1e1e1e"/>
+                  <path d="M9 19a2.5 2.5 0 0 0 2.5-2.5V14H9a2.5 2.5 0 0 0 0 5z" fill="#0acf83"/>
+                  <path d="M6.5 11.5A2.5 2.5 0 0 1 9 9h2.5v5H9a2.5 2.5 0 0 1-2.5-2.5z" fill="#a259ff"/>
+                  <path d="M6.5 6.5A2.5 2.5 0 0 1 9 4h2.5v5H9a2.5 2.5 0 0 1-2.5-2.5z" fill="#f24e1e"/>
+                  <path d="M11.5 4H14a2.5 2.5 0 0 1 0 5h-2.5V4z" fill="#ff7262"/>
+                  <circle cx="14" cy="11.5" r="2.5" fill="#1abcfe"/>
+                </svg></em>Figma</span>
+                <span class="cv-app-chip"><em style="--app-c:#db2777;">Xd</em>Adobe XD</span>
+                <!-- Blender (Iconic Orange Swirl & Blue Eye) -->
+                <span class="cv-app-chip"><em class="cv-app-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M13.5 5.4l3.3 2.5H6.2a1.1 1.1 0 1 0 0 2.2h4.4L4.4 14.9a1.2 1.2 0 1 0 1.5 1.9l2.4-1.9a5.8 5.8 0 0 0 5.9 4.5 5.7 5.7 0 0 0 5.7-5.6c0-1.6-.7-3.1-1.9-4.1l-3.1-2.4a1.2 1.2 0 0 0-1.4-1.9z" fill="#f97316"/>
+                  <circle cx="14.2" cy="13.8" r="3.4" fill="#ffffff"/>
+                  <circle cx="14.2" cy="13.8" r="1.9" fill="#0284c7"/>
+                </svg></em>Blender</span>
+                <!-- Cinema 4D (Iconic Blue Glossy Crescent Sphere) -->
+                <span class="cv-app-chip"><em class="cv-app-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10.2" fill="#0f2557"/>
+                  <path d="M12 2.2a9.8 9.8 0 1 0 9.6 11.8c-1.8 3.2-5.4 5-9.2 4.3-4.2-.8-7-4.8-6.2-9C6.9 5.4 9.2 2.9 12 2.2z" fill="#2563eb"/>
+                  <path d="M13.5 3.6c-3.9-.3-7.3 2.5-7.6 6.4-.3 3.9 2.5 7.3 6.4 7.6 2.8.2 5.4-1.2 6.7-3.6-1.2 1-2.9 1.5-4.7 1.2-3-.5-5-3.4-4.5-6.4.4-2.2 2-3.9 3.7-5.2z" fill="#60a5fa"/>
+                  <circle cx="15.8" cy="8.2" r="3.1" fill="#dbeafe"/>
+                  <circle cx="16.2" cy="7.8" r="1.3" fill="#ffffff"/>
+                </svg></em>Cinema 4D</span>
+                <!-- 3ds Max (Teal Faceted Isometric 3) -->
+                <span class="cv-app-chip"><em class="cv-app-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5.5 5.2L12 2l6.5 3.2L12 8.4 5.5 5.2z" fill="#2dd4bf"/>
+                  <path d="M18.5 5.2v5.4L12 13.8V8.4l6.5-3.2z" fill="#0d9488"/>
+                  <path d="M12 10.6l6.5 3.2v5.4L12 22.4v-5.4l-5.2-2.6 5.2-3.8z" fill="#14b8a6"/>
+                  <path d="M5.5 13.8L12 17v5.4l-6.5-3.2v-5.4z" fill="#0f766e"/>
+                  <path d="M8.5 10.4L12 8.4v3.2l-3.5 2v-3.2z" fill="#5eead4"/>
+                </svg></em>3ds Max</span>
+                <!-- SketchUp (Red Isometric Stepped Cube) -->
+                <span class="cv-app-chip"><em class="cv-app-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.4l8.4 4.2v10.2L12 21.4l-8.4-4.6V6.6L12 2.4z" fill="#dc2626"/>
+                  <path d="M12 2.4l8.4 4.2-8.4 4.2L3.6 6.6 12 2.4z" fill="#f87171"/>
+                  <path d="M12 10.8l8.4-4.2v10.2L12 21.4V10.8z" fill="#991b1b"/>
+                  <path d="M7.2 8.8l4.8 2.4v2.6l2.8-1.4v3.4L12 17.2l-4.8-2.4v-2.8l2.5 1.2V11L7.2 9.8V8.8z" fill="#ffffff"/>
+                </svg></em>SketchUp</span>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- 4. CREATIVE HOBBIES & PERSONAL SKILLS BAND (OPEN, FULL-WIDTH EDITORIAL STRIP) -->
+        <section class="cv-bottom-band">
+          <!-- Left: Hobbies & Passions (Circular Icon Medallions) -->
+          <div class="cv-section">
+            <div class="cv-section-head">
+              <span class="cv-section-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                  </path>
+                </svg>
+              </span>
+              <div>
+                <h3>Hobbies &amp; Creative Passions</h3>
+                <p class="cv-section-sub">What fuels my creativity beyond deadlines</p>
+              </div>
+            </div>
+
+            <div class="cv-hobby-grid">
+              <div class="cv-hobby-item">
+                <span class="cv-hobby-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  </svg>
+                </span>
+                <strong>Logo Concepting</strong>
+                <small>Hidden meanings</small>
+              </div>
+
+              <div class="cv-hobby-item">
+                <span class="cv-hobby-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                </span>
+                <strong>Photography</strong>
+                <small>Light &amp; framing</small>
+              </div>
+
+              <div class="cv-hobby-item">
+                <span class="cv-hobby-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                  </svg>
+                </span>
+                <strong>Visual Cinema</strong>
+                <small>Beat &amp; storytelling</small>
+              </div>
+
+              <div class="cv-hobby-item">
+                <span class="cv-hobby-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                </span>
+                <strong>Animation Art</strong>
+                <small>Motion &amp; stop-motion</small>
+              </div>
+
+              <div class="cv-hobby-item">
+                <span class="cv-hobby-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                  </svg>
+                </span>
+                <strong>Self-Learning</strong>
+                <small>New tools &amp; updates</small>
+              </div>
+
+              <div class="cv-hobby-item">
+                <span class="cv-hobby-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                    <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                    <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                  </svg>
+                </span>
+                <strong>Mentoring</strong>
+                <small>Sharing design basics</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Key Creative & Soft Skills (Infographic 5-Dot Meters) -->
+          <div class="cv-section cv-skills-col">
+            <div class="cv-section-head">
+              <span class="cv-section-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                  </path>
+                </svg>
+              </span>
+              <div>
+                <h3>Key Skills &amp; Strengths</h3>
+                <p class="cv-section-sub">Craft, leadership &amp; studio mindset</p>
+              </div>
+            </div>
+
+            <div class="cv-skill-bars">
+              <div class="cv-sbar-row">
+                <span class="cv-sbar-name">Creative Direction</span>
+                <div class="cv-sbar-right">
+                  <div class="cv-segs" aria-label="5 out of 5">
+                    <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i>
+                  </div>
+                  <em class="cv-sbar-lvl">Master</em>
+                </div>
+              </div>
+              <div class="cv-sbar-row">
+                <span class="cv-sbar-name">Color Theory &amp; Typography</span>
+                <div class="cv-sbar-right">
+                  <div class="cv-segs" aria-label="5 out of 5">
+                    <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i>
+                  </div>
+                  <em class="cv-sbar-lvl">Master</em>
+                </div>
+              </div>
+              <div class="cv-sbar-row">
+                <span class="cv-sbar-name">Team Leadership (8&ndash;10)</span>
+                <div class="cv-sbar-right">
+                  <div class="cv-segs is-neon" aria-label="5 out of 5">
+                    <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i>
+                  </div>
+                  <em class="cv-sbar-lvl is-neon">Lead</em>
+                </div>
+              </div>
+              <div class="cv-sbar-row">
+                <span class="cv-sbar-name">Quality Control (QC) Eye</span>
+                <div class="cv-sbar-right">
+                  <div class="cv-segs" aria-label="5 out of 5">
+                    <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i>
+                  </div>
+                  <em class="cv-sbar-lvl">Expert</em>
+                </div>
+              </div>
+              <div class="cv-sbar-row">
+                <span class="cv-sbar-name">Adaptability &amp; Self-Learning</span>
+                <div class="cv-sbar-right">
+                  <div class="cv-segs is-neon" aria-label="5 out of 5">
+                    <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i>
+                  </div>
+                  <em class="cv-sbar-lvl is-neon">Expert</em>
+                </div>
+              </div>
+              <div class="cv-sbar-row">
+                <span class="cv-sbar-name">Client Communication</span>
+                <div class="cv-sbar-right">
+                  <div class="cv-segs" aria-label="4 out of 5">
+                    <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i>
+                  </div>
+                  <em class="cv-sbar-lvl">Strong</em>
+                </div>
+              </div>
+              <div class="cv-sbar-row">
+                <span class="cv-sbar-name">Teaching &amp; Guidance</span>
+                <div class="cv-sbar-right">
+                  <div class="cv-segs" aria-label="4 out of 5">
+                    <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i>
+                  </div>
+                  <em class="cv-sbar-lvl">Strong</em>
+                </div>
+              </div>
+              <div class="cv-sbar-row">
+                <span class="cv-sbar-name">Time &amp; Deadline Focus</span>
+                <div class="cv-sbar-right">
+                  <div class="cv-segs" aria-label="4 out of 5">
+                    <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i>
+                  </div>
+                  <em class="cv-sbar-lvl">Strong</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Action Controls: Back to Top & Cursor Toggle -->
   <div class="floating-controls-container" id="floating-controls">
     <button class="control-btn hovering-link-target" id="cursor-toggle-btn" aria-label="Toggle Custom Cursor" title="Disable Custom Cursor (Save CPU)">
@@ -1627,7 +2751,7 @@
   </div>
 
   <!-- External Script -->
-  <script src="main.js"></script>
+  <script src="main.js?v=7"></script>
 </body>
 
 </html>

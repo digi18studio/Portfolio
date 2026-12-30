@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // 4. BENTO CARD RELATIVE GLOW GRADIENTS
   // ==========================================================================
-  const bentoCards = document.querySelectorAll('.bento-stat-card, .software-card');
+  const bentoCards = document.querySelectorAll('.bento-stat-card, .software-card, .clients-highlight-card');
 
   bentoCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
@@ -454,14 +454,14 @@ document.addEventListener('DOMContentLoaded', () => {
       { cls: 'span-col-2 span-row-2', lbl: 'Creative Composition #1', aspect: '1000x1000', useImage: true },
       { cls: '', lbl: 'Draft Frame #2', aspect: '1000x1000' },
       { cls: 'span-row-2', lbl: 'Editorial Concept #3', aspect: '1080x1920', useImage: true },
-      { cls: 'span-col-2', lbl: 'Visual Interface #4', aspect: '1920x1080', useImage: true },
-      { cls: '', lbl: 'Dynamic Element #5', aspect: '1000x1000' },
+      { cls: '', lbl: 'Dynamic Element #4', aspect: '1000x1000' },
+      { cls: 'span-col-2', lbl: 'Visual Interface #5', aspect: '1920x1080', useImage: true },
       { cls: 'span-row-2', lbl: 'Cinematic Mockup #6', aspect: '1080x1920' },
-      { cls: 'span-col-2 span-row-2', lbl: 'Featured Project #7', aspect: '1000x1000', useImage: true },
-      { cls: '', lbl: 'Branding Frame #8', aspect: '1000x1000' },
-      { cls: 'span-col-2', lbl: 'Interface Layout #9', aspect: '1920x1080' },
-      { cls: '', lbl: 'Aesthetic Concept #10', aspect: '1000x1000' },
-      { cls: 'span-row-2', lbl: 'Design Spread #11', aspect: '1080x1920' },
+      { cls: '', lbl: 'Branding Frame #7', aspect: '1000x1000' },
+      { cls: 'span-col-2', lbl: 'Interface Layout #8', aspect: '1920x1080' },
+      { cls: '', lbl: 'Aesthetic Concept #9', aspect: '1000x1000' },
+      { cls: 'span-col-2', lbl: 'Design Spread #10', aspect: '1920x1080' },
+      { cls: 'span-col-2 span-row-2', lbl: 'Featured Project #11', aspect: '1000x1000', useImage: true },
       { cls: 'span-col-2', lbl: 'Interactive System #12', aspect: '1920x1080', useImage: true }
     ];
 
@@ -892,7 +892,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Setup loop and drag-scroll on marquee containers
-  const setupInfiniteMarquee = (rowEl, scrollSpeed = 0.65) => {
+  const setupInfiniteMarquee = (rowEl, scrollSpeed = 0.65, initialOffset = 0) => {
     const track = rowEl.querySelector('.software-marquee-track, .client-marquee-track, .clients-marquee-track');
     if (!track) return;
 
@@ -906,10 +906,26 @@ document.addEventListener('DOMContentLoaded', () => {
     let isHovered = false;
     let isDragging = false;
 
-    let currentScroll = 0;
+    let currentScroll = initialOffset;
+    let hasAppliedOffset = initialOffset === 0;
+
+    // Apply initial staggered scroll offset once track width is available
+    const applyInitialOffset = () => {
+      if (hasAppliedOffset) return;
+      const halfWidth = track.scrollWidth / 2;
+      if (halfWidth > 0) {
+        currentScroll = ((initialOffset % halfWidth) + halfWidth) % halfWidth;
+        rowEl.scrollLeft = currentScroll;
+        hasAppliedOffset = true;
+      }
+    };
+    applyInitialOffset();
 
     // Smooth auto-scroll RAF loop
     const scrollStep = () => {
+      if (!hasAppliedOffset) {
+        applyInitialOffset();
+      }
       if (!isHovered && !isDown && !isDragging) {
         currentScroll += scrollSpeed;
 
@@ -983,11 +999,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  // Launch Marquee rows for software stack (3 rows)
+  // Launch Marquee rows for software stack (3 rows with staggered start offsets & same speed)
+  const softwareMarqueeConfig = [
+    { speed: 0.42, offset: 18 },
+    { speed: 0.42, offset: 320 },
+    { speed: 0.42, offset: 622 }
+  ];
   document.querySelectorAll('.software-marquee-row').forEach((row, index) => {
-    // Offset speeds slightly for different rows (slower for premium gracefulness)
-    const speed = index === 1 ? 0.52 : 0.42;
-    setupInfiniteMarquee(row, speed);
+    const config = softwareMarqueeConfig[index] || { speed: 0.42, offset: index * 150 };
+    setupInfiniteMarquee(row, config.speed, config.offset);
   });
 
   // Launch Marquee row for clients surveys (1 row)
@@ -1000,6 +1020,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const clientsLogoMarquee = document.getElementById('clients-logo-marquee');
   if (clientsLogoMarquee) {
     setupInfiniteMarquee(clientsLogoMarquee, 0.42);
+  }
+
+  // Clients Page Section Filter Tabs (All / Brand Logos / Client Directory)
+  const clientsFilterTabs = document.querySelectorAll('.clients-filter-tab');
+  const clientsLogosBlock = document.getElementById('clients-logos-block');
+  const clientsDirectoryBlock = document.getElementById('clients-directory-block');
+
+  if (clientsFilterTabs.length && clientsLogosBlock && clientsDirectoryBlock) {
+    clientsFilterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        clientsFilterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const filter = tab.getAttribute('data-clients-filter');
+        clientsLogosBlock.classList.toggle('is-hidden', filter === 'directory');
+        clientsDirectoryBlock.classList.toggle('is-hidden', filter === 'logos');
+      });
+    });
   }
 
   // Custom Dropdown Checkboxes Interactive Logic
@@ -1630,5 +1668,228 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // ==========================================================================
+  // 13. MODERN INTERACTIVE INFOGRAPHIC CV MODAL (With Independent Dark/Light)
+  // ==========================================================================
+  const cvModal = document.getElementById('cv-modal');
+  const openCvBtn = document.getElementById('open-cv-btn');
+  const closeCvBtn = document.getElementById('cv-modal-close');
+  const printCvBtn = document.getElementById('cv-print-btn');
+  const cvThemeToggle = document.getElementById('cv-theme-toggle');
+
+  const applyCvTheme = (theme) => {
+    if (!cvModal) return;
+    const next = theme === 'dark' ? 'dark' : 'light';
+    cvModal.setAttribute('data-cv-theme', next);
+    if (cvThemeToggle) {
+      const label = cvThemeToggle.querySelector('.cv-theme-label');
+      if (label) label.textContent = next === 'dark' ? 'Light' : 'Dark';
+      cvThemeToggle.setAttribute('title', next === 'dark' ? 'Switch CV to Light Mode' : 'Switch CV to Dark Mode');
+    }
+  };
+
+  if (cvModal) {
+    const savedCvTheme = localStorage.getItem('cv-modal-theme') || 'light';
+    applyCvTheme(savedCvTheme);
+  }
+
+  if (cvThemeToggle && cvModal) {
+    cvThemeToggle.addEventListener('click', () => {
+      const current = cvModal.getAttribute('data-cv-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      applyCvTheme(next);
+      localStorage.setItem('cv-modal-theme', next);
+    });
+  }
+
+  const cvBody = cvModal ? cvModal.querySelector('.cv-body') : null;
+  const cvScrollProgress = document.getElementById('cv-scroll-progress');
+  const cvToast = document.getElementById('cv-toast');
+  const cvAvatarStage = cvModal ? cvModal.querySelector('.cv-avatar-stage') : null;
+  const cvRevealTargets = cvModal ? cvModal.querySelectorAll('.cv-section, .cv-bottom-band, .cv-timeline-item') : [];
+  let cvRevealObserver = null;
+  let cvToastTimer = null;
+
+  // Animate KPI numbers from 0 to target whenever CV opens
+  const animateCvCounters = () => {
+    if (!cvModal) return;
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cvModal.querySelectorAll('.cv-ring-val[data-count]').forEach((el) => {
+      const target = parseFloat(el.getAttribute('data-count'));
+      const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      const suffix = el.getAttribute('data-suffix') || '';
+      if (prefersReduced || isNaN(target)) {
+        el.textContent = target.toFixed(decimals) + suffix;
+        return;
+      }
+      const duration = 900;
+      const startTime = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = target * eased;
+        el.textContent = (decimals > 0 ? value.toFixed(decimals) : Math.round(value)) + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = (decimals > 0 ? target.toFixed(decimals) : Math.round(target)) + suffix;
+        }
+      };
+      requestAnimationFrame(step);
+    });
+  };
+
+  // Setup scroll-reveal inside .cv-body
+  const initCvReveals = () => {
+    if (!cvBody || !cvRevealTargets.length) return;
+    cvRevealTargets.forEach((el) => {
+      el.classList.add('cv-reveal');
+      el.classList.remove('is-in');
+    });
+    if (cvRevealObserver) cvRevealObserver.disconnect();
+    if ('IntersectionObserver' in window) {
+      cvRevealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            cvRevealObserver.unobserve(entry.target);
+          }
+        });
+      }, { root: cvBody, threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      cvRevealTargets.forEach((el) => cvRevealObserver.observe(el));
+    } else {
+      cvRevealTargets.forEach((el) => el.classList.add('is-in'));
+    }
+  };
+
+  // Scroll-linked reading progress bar inside CV
+  if (cvBody && cvScrollProgress) {
+    cvBody.addEventListener('scroll', () => {
+      const maxScroll = cvBody.scrollHeight - cvBody.clientHeight;
+      const ratio = maxScroll > 0 ? Math.min(Math.max(cvBody.scrollTop / maxScroll, 0), 1) : 0;
+      cvScrollProgress.style.setProperty('--cv-progress', ratio.toFixed(4));
+    }, { passive: true });
+  }
+
+  // Subtle ambient cursor spotlight inside CV body (desktop only)
+  if (cvBody && !isTouchDevice) {
+    cvBody.addEventListener('mousemove', (e) => {
+      const rect = cvBody.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top + cvBody.scrollTop;
+      cvBody.style.setProperty('--cv-mx', `${x}px`);
+      cvBody.style.setProperty('--cv-my', `${y}px`);
+    });
+  }
+
+  // Interactive 3D tilt on Hero Avatar
+  if (cvAvatarStage && !isTouchDevice) {
+    cvAvatarStage.addEventListener('mousemove', (e) => {
+      const rect = cvAvatarStage.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      cvAvatarStage.style.transform = `perspective(520px) rotateX(${(-py * 16).toFixed(2)}deg) rotateY(${(px * 16).toFixed(2)}deg) scale(1.03)`;
+    });
+    cvAvatarStage.addEventListener('mouseleave', () => {
+      cvAvatarStage.style.transform = '';
+    });
+  }
+
+  // Click-to-copy phone & email with neon confirmation toast
+  const showCvToast = (message) => {
+    if (!cvToast) return;
+    cvToast.textContent = message;
+    cvToast.classList.add('is-visible');
+    clearTimeout(cvToastTimer);
+    cvToastTimer = setTimeout(() => {
+      cvToast.classList.remove('is-visible');
+    }, 1900);
+  };
+
+  if (cvModal) {
+    cvModal.querySelectorAll('.cv-copy-btn[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.getAttribute('data-copy');
+        const label = btn.getAttribute('data-copy-label') || 'Copied!';
+        const markCopied = () => {
+          btn.classList.add('is-copied');
+          showCvToast(`${label} ✓`);
+          setTimeout(() => btn.classList.remove('is-copied'), 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(markCopied).catch(() => {
+            showCvToast(value);
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          markCopied();
+        }
+      });
+    });
+  }
+
+  const openCvModal = () => {
+    if (!cvModal) return;
+    if (cvBody) cvBody.scrollTop = 0;
+    if (cvScrollProgress) cvScrollProgress.style.setProperty('--cv-progress', '0');
+    initCvReveals();
+    cvModal.classList.add('active');
+    cvModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('scroll-locked');
+    setTimeout(animateCvCounters, 180);
+  };
+
+  const closeCvModal = () => {
+    if (!cvModal) return;
+    cvModal.classList.remove('active');
+    cvModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('scroll-locked');
+    document.body.classList.remove('cv-printing');
+  };
+
+  if (openCvBtn && cvModal) {
+    openCvBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openCvModal();
+    });
+  }
+
+  if (closeCvBtn) {
+    closeCvBtn.addEventListener('click', closeCvModal);
+  }
+
+  if (cvModal) {
+    cvModal.addEventListener('click', (e) => {
+      if (e.target === cvModal) {
+        closeCvModal();
+      }
+    });
+  }
+
+  if (printCvBtn) {
+    printCvBtn.addEventListener('click', () => {
+      document.body.classList.add('cv-printing');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('cv-printing');
+      }, 300);
+    });
+  }
+
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('cv-printing');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cvModal && cvModal.classList.contains('active')) {
+      closeCvModal();
+    }
+  });
 
 });
