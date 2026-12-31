@@ -1985,19 +1985,8 @@
 }
 
 #cv-modal .cv-top-split::after {
-  content: '2026';
-  position: absolute;
-  right: 18px;
-  top: -16px;
-  font-family: var(--cv-font-display);
-  font-size: clamp(4.2rem, 8vw, 6.8rem);
-  font-weight: 800;
-  letter-spacing: -4px;
-  line-height: 1;
-  color: var(--cv-blue);
-  opacity: 0.035;
-  pointer-events: none;
-  user-select: none;
+  content: none;
+  display: none;
 }
 
 #cv-modal .cv-avatar-wrap {
@@ -2849,6 +2838,13 @@ body.cv-standalone-body a {
   z-index: auto;
 }
 
+#cv-modal.cv-page-root .cv-modal-dialog::before {
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  border-radius: 99px;
+}
+
 #cv-modal.cv-page-root .cv-modal-dialog {
   max-width: 1120px;
   max-height: none;
@@ -3294,4 +3290,612 @@ body.cv-standalone-body a {
 
 #cv-modal[data-cv-theme="dark"] .cv-dark-sidebar .cv-app-chip:hover {
   color: #0077d4;
+}
+
+/* ==========================================================================
+   11. EDITORIAL PORTRAIT FRAME (NON-CIRCULAR) IN CV HERO SECTION
+   ========================================================================== */
+#cv-modal.cv-page-root .cv-top-split {
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 38px;
+  align-items: center;
+}
+
+#cv-modal .cv-photo-col {
+  gap: 12px;
+}
+
+#cv-modal .cv-portrait-stage {
+  position: relative;
+  width: 248px;
+  height: 326px;
+  border-radius: 18px;
+  transform-style: preserve-3d;
+}
+
+#cv-modal .cv-portrait-stage::before {
+  content: '';
+  position: absolute;
+  inset: 10px -10px -10px 10px;
+  border-radius: 18px;
+  border: 1.5px solid var(--cv-neon);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+#cv-modal .cv-portrait-stage:hover::before {
+  transform: translate(3px, 3px);
+  opacity: 0.85;
+}
+
+#cv-modal .cv-portrait-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 18px;
+  background: var(--cv-surface-soft);
+  border: 1px solid var(--cv-line-strong);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+
+#cv-modal[data-cv-theme="dark"] .cv-portrait-frame {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+}
+
+#cv-modal .cv-portrait-frame .cv-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#cv-modal .cv-portrait-stage:hover .cv-avatar-img {
+  transform: scale(1.03);
+}
+
+#cv-modal .cv-portrait-badge {
+  position: absolute;
+  left: auto;
+  right: 12px;
+  bottom: 12px;
+  transform: none;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #111111;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  font-family: 'Outfit', var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+#cv-modal .cv-portrait-stage:hover .cv-portrait-badge {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 680px) {
+  #cv-modal.cv-page-root .cv-top-split {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  #cv-modal .cv-portrait-stage {
+    width: 220px;
+    height: 286px;
+    margin: 0 auto;
+  }
+
+  #cv-modal .cv-portrait-stage::before {
+    inset: 8px -8px -8px 8px;
+  }
+}
+
+@media print {
+  #cv-modal .cv-portrait-stage::before {
+    opacity: 0.6 !important;
+  }
+
+  #cv-modal .cv-portrait-frame {
+    box-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   12. PRODUCTION GEAR LIST, VOLUME MILESTONES & INDUSTRIES RADIAL HUB
+   ========================================================================== */
+
+/* Production Gear rows inside Left Sidebar (adapts cleanly to Light/Dark invert!) */
+#cv-modal .cv-gear-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#cv-modal .cv-gear-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--cv-line);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cv-ink);
+}
+
+#cv-modal .cv-gear-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+#cv-modal .cv-gear-row svg {
+  width: 15px;
+  height: 15px;
+  color: var(--cv-neon);
+  flex-shrink: 0;
+}
+
+/* Signature Output & Scale — Creative 2x2 Editorial Highlight Bento */
+#cv-modal .cv-scale-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#cv-modal .cv-scale-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 20px 18px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+#cv-modal .cv-scale-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: #0095ff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#cv-modal .cv-scale-card:hover {
+  transform: translateY(-4px);
+}
+
+#cv-modal .cv-scale-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Watermark icon behind text */
+#cv-modal .cv-scale-wm {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 88px;
+  height: 88px;
+  opacity: 0.085;
+  pointer-events: none;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+#cv-modal .cv-scale-card:hover .cv-scale-wm {
+  transform: scale(1.1) rotate(-6deg);
+  opacity: 0.14;
+}
+
+/* Card 01: Bold Ink Black (inverts to crisp white in dark mode!) */
+#cv-modal .cv-scale-card.is-dark {
+  background:
+    radial-gradient(220px circle at 95% 0%, rgba(0, 149, 255, 0.26), transparent 65%),
+    #111113;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+}
+
+#cv-modal .cv-scale-card.is-dark .cv-scale-wm {
+  color: #ffffff;
+}
+
+#cv-modal[data-cv-theme="dark"] .cv-scale-card.is-dark {
+  background:
+    radial-gradient(220px circle at 95% 0%, rgba(0, 149, 255, 0.14), transparent 65%),
+    #f6f6f8;
+  color: #111111;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+#cv-modal[data-cv-theme="dark"] .cv-scale-card.is-dark .cv-scale-wm {
+  color: #111111;
+}
+
+/* Card 02: Electric #0095ff Blue Spotlight */
+#cv-modal .cv-scale-card.is-blue {
+  background:
+    radial-gradient(220px circle at 95% 0%, rgba(255, 255, 255, 0.24), transparent 65%),
+    linear-gradient(135deg, #007ee6 0%, #0095ff 100%);
+  color: #ffffff;
+  border: 1px solid rgba(0, 149, 255, 0.4);
+  box-shadow: 0 14px 34px rgba(0, 149, 255, 0.24);
+}
+
+#cv-modal .cv-scale-card.is-blue::after {
+  background: #ffffff;
+}
+
+#cv-modal .cv-scale-card.is-blue .cv-scale-wm {
+  color: #ffffff;
+  opacity: 0.14;
+}
+
+/* Cards 03 & 04: Gallery Crisp Light / Obsidian */
+#cv-modal .cv-scale-card.is-light {
+  background: var(--cv-bg);
+  color: var(--cv-ink);
+  border: 1.5px solid var(--cv-line-strong);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+}
+
+#cv-modal .cv-scale-card.is-light:hover {
+  border-color: #0095ff;
+  box-shadow: 0 14px 30px rgba(0, 149, 255, 0.12);
+}
+
+#cv-modal .cv-scale-card.is-light .cv-scale-wm {
+  color: var(--cv-ink);
+}
+
+/* Kicker tag */
+#cv-modal .cv-scale-kicker {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.78;
+  margin-bottom: 6px;
+}
+
+#cv-modal .cv-scale-kicker i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0095ff;
+  display: inline-block;
+}
+
+#cv-modal .cv-scale-card.is-blue .cv-scale-kicker i {
+  background: #ffffff;
+}
+
+/* Bold Giant Numbers */
+#cv-modal .cv-scale-num {
+  position: relative;
+  z-index: 1;
+  font-family: 'Outfit', var(--font-body);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.9px;
+  line-height: 1.05;
+  margin-bottom: 2px;
+}
+
+#cv-modal .cv-scale-title {
+  position: relative;
+  z-index: 1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+#cv-modal .cv-scale-meta {
+  position: relative;
+  z-index: 1;
+  font-size: 0.71rem;
+  line-height: 1.35;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+
+@media (max-width: 560px) {
+  #cv-modal .cv-scale-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  #cv-modal .cv-scale-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  #cv-modal .cv-scale-card.is-dark {
+    background: #111113 !important;
+    color: #ffffff !important;
+  }
+  #cv-modal .cv-scale-card.is-blue {
+    background: #0095ff !important;
+    color: #ffffff !important;
+  }
+}
+
+/* INDUSTRIES SERVED: TRUE 360° VARIED-LENGTH RADIAL CONSTELLATION */
+#cv-modal .cv-industries-band {
+  padding-top: 26px;
+  border-top: 1.5px solid var(--cv-line);
+}
+
+#cv-modal .cv-hub-wrap {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  margin-top: 10px;
+}
+
+#cv-modal .cv-hub-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#cv-modal .cv-hub-lines line {
+  stroke: var(--cv-line-strong);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 6;
+  vector-effect: non-scaling-stroke;
+}
+
+#cv-modal .cv-hub-ring-dash {
+  fill: none;
+  stroke: var(--cv-neon);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 6;
+  opacity: 0.36;
+  vector-effect: non-scaling-stroke;
+}
+
+#cv-modal .cv-hub-end-dot {
+  fill: var(--cv-neon);
+}
+
+/* Center Circular Portrait Hub */
+#cv-modal .cv-hub-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#cv-modal .cv-hub-photo {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  padding: 4px;
+  background: var(--cv-bg);
+  border: 2.5px solid var(--cv-ink);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 7px var(--cv-neon-soft);
+  overflow: hidden;
+}
+
+#cv-modal .cv-hub-photo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+#cv-modal .cv-hub-photo.cv-hub-logo {
+  background: #ffffff;
+  padding: 6px;
+}
+
+#cv-modal .cv-hub-photo.cv-hub-logo img {
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(1.2);
+}
+
+#cv-modal[data-cv-theme="dark"] .cv-hub-photo.cv-hub-logo {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+#cv-modal .cv-hub-tag {
+  margin-top: -12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--cv-ink);
+  color: var(--cv-bg);
+  font-family: 'Outfit', var(--font-body);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  border: 2px solid var(--cv-bg);
+}
+
+/* Capsules anchored right at each 360° dashed-line endpoint */
+#cv-modal .cv-hub-node {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px 7px 8px;
+  border-radius: 999px;
+  background: var(--cv-bg);
+  border: 1.5px solid var(--cv-line-strong);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#cv-modal .cv-hub-node:hover {
+  transform: translate(-50%, -54%) scale(1.05);
+  background: #0095ff;
+  border-color: #0095ff;
+  box-shadow: 0 12px 26px rgba(0, 149, 255, 0.32);
+}
+
+#cv-modal .cv-hub-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0095ff;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#cv-modal .cv-hub-node:hover .cv-hub-icon {
+  background: #ffffff;
+  color: #0095ff;
+}
+
+#cv-modal .cv-hub-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+#cv-modal .cv-hub-node strong {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--cv-ink);
+  transition: color 0.2s ease;
+}
+
+#cv-modal .cv-hub-node:hover strong {
+  color: #ffffff;
+}
+
+/* Exact percentage coordinates matching SVG viewBox="0 0 840 450" (9 nodes) */
+#cv-modal .node-1 { left: 49.29%; top: 10.67%; }   /* (414, 48)  Government */
+#cv-modal .node-2 { left: 81.67%; top: 18.22%; }   /* (686, 82)  Broadcast & Media */
+#cv-modal .node-3 { left: 76.90%; top: 44.00%; }   /* (646, 198) Retail & Businesses */
+#cv-modal .node-4 { left: 82.62%; top: 68.00%; }   /* (694, 306) Hospitality & Catering */
+#cv-modal .node-5 { left: 64.76%; top: 84.00%; }   /* (544, 378) Events */
+#cv-modal .node-6 { left: 34.05%; top: 88.00%; }   /* (286, 396) Weddings */
+#cv-modal .node-7 { left: 16.90%; top: 69.33%; }   /* (142, 312) Jewellery & Luxury */
+#cv-modal .node-8 { left: 21.90%; top: 43.56%; }   /* (184, 196) Education & K-12 */
+#cv-modal .node-9 { left: 18.10%; top: 18.22%; }   /* (152, 82)  Healthcare & Clinics */
+
+/* Keep TRUE 360° radiating constellation on tablet & mobile too! */
+@media (max-width: 820px) {
+  #cv-modal .cv-hub-wrap {
+    height: 360px;
+  }
+
+  #cv-modal .cv-hub-photo {
+    width: 92px;
+    height: 92px;
+  }
+
+  #cv-modal .cv-hub-node {
+    padding: 5px 10px 5px 6px;
+    gap: 6px;
+  }
+
+  #cv-modal .cv-hub-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  #cv-modal .cv-hub-icon svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  #cv-modal .cv-hub-node strong {
+    font-size: 0.67rem;
+  }
+}
+
+@media (max-width: 560px) {
+  #cv-modal .cv-hub-wrap {
+    height: 320px;
+  }
+
+  #cv-modal .cv-hub-photo {
+    width: 72px;
+    height: 72px;
+    border-width: 2px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14), 0 0 0 5px var(--cv-neon-soft);
+  }
+
+  #cv-modal .cv-hub-tag {
+    font-size: 0.56rem;
+    padding: 2px 8px;
+    margin-top: -10px;
+  }
+
+  #cv-modal .cv-hub-node {
+    padding: 4px 8px;
+    gap: 0;
+  }
+
+  #cv-modal .cv-hub-icon {
+    display: none;
+  }
+
+  #cv-modal .cv-hub-node strong {
+    font-size: 0.6rem;
+  }
+
+  #cv-modal .node-3 { left: 79%; }
+  #cv-modal .node-8 { left: 21%; }
+  #cv-modal .node-2 { left: 80%; top: 20%; }
+  #cv-modal .node-9 { left: 20%; top: 20%; }
+  #cv-modal .node-4 { left: 79%; top: 67%; }
+  #cv-modal .node-7 { left: 21%; top: 69%; }
+}
+
+@media (max-width: 480px) {
+  #cv-modal .cv-volume-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  #cv-modal .cv-industries-band,
+  #cv-modal .cv-volume-section {
+    break-inside: avoid;
+  }
 }
