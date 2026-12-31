@@ -1676,6 +1676,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const openCvBtn = document.getElementById('open-cv-btn');
   const closeCvBtn = document.getElementById('cv-modal-close');
   const printCvBtn = document.getElementById('cv-print-btn');
+  const footerPrintCvBtn = document.getElementById('cv-footer-print-btn');
   const cvThemeToggle = document.getElementById('cv-theme-toggle');
 
   const applyCvTheme = (theme) => {
@@ -1950,6 +1951,12 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         document.body.classList.remove('cv-printing');
       }, 300);
+    });
+  }
+
+  if (footerPrintCvBtn && printCvBtn) {
+    footerPrintCvBtn.addEventListener('click', () => {
+      printCvBtn.click();
     });
   }
 
